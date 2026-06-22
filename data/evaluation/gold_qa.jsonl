@@ -1,0 +1,9 @@
+{"question": "进程和程序的本质区别是什么？", "expected_answer": "进程是程序的一次运行活动，是动态的", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "死锁产生的四个必要条件是什么？", "expected_answer": "互斥、不剥夺、请求并保持、循环等待", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "什么是虚拟内存？它解决了什么问题？", "expected_answer": "用外存逻辑扩展内存，突破物理内存限制", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "进程同步中信号量机制的作用是什么？", "expected_answer": "用于进程间同步与互斥", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "页式存储管理和段式存储管理有什么不同？", "expected_answer": "分页面向物理、定长；分段面向逻辑、变长", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "抢占式调度和非抢占式调度的区别？", "expected_answer": "抢占式允许中途剥夺CPU，非抢占式不允许", "expected_sources": ["26王道《计算机操作系统》.pdf"], "answerable": true}
+{"question": "本书第10章关于区块链共识算法的内容是什么？", "expected_answer": "", "expected_sources": [], "answerable": false}
+{"question": "公司2024年的营收是多少？", "expected_answer": "", "expected_sources": [], "answerable": false}
+{"question": "如何用Python训练一个图像分类模型？", "expected_answer": "", "expected_sources": [], "answerable": false}

@@ -1,0 +1,10 @@
+template: |
+  判断答案是否完全被上下文支持。只输出 YES 或 NO。
+
+  问题：{question}
+
+  上下文：
+  {context}
+
+  答案：
+  {answer}

@@ -1,0 +1,31 @@
+name: enterprise-rag
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pyyaml
+  - python-dotenv
+  - loguru
+  - pydantic
+  - typer
+  - rich
+  - tqdm
+  - pytest
+  - pip:
+      - langchain-core>=0.3.0
+      - langchain-community>=0.3.0
+      - langchain-openai>=0.3.0
+      - langchain-text-splitters>=0.3.0
+      - langgraph>=0.2.0
+      - faiss-cpu>=1.8.0
+      - rank-bm25>=0.2.2
+      - jieba>=0.42.1
+      - pymupdf>=1.24.0
+      - python-docx>=1.1.0
+      # Optional production/vector DB support:
+      # - langchain-postgres>=0.0.12
+      # - psycopg[binary]>=3.2.0
+      # Optional local reranker support (large torch dependency):
+      # - sentence-transformers>=3.0.0

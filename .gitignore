@@ -1,0 +1,25 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local RAG data and indexes
+data/raw/*
+data/cleaned/*
+data/chunks/*
+data/indices/*
+data/logs/*
+data/_pending_ocr/
+data/evaluation/results/
+!data/raw/.gitkeep
+!data/cleaned/.gitkeep
+!data/chunks/.gitkeep
+!data/indices/.gitkeep
+!data/logs/.gitkeep

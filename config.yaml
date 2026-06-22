@@ -1,0 +1,48 @@
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  cleaned_dir: data/cleaned
+  chunks_file: data/chunks/chunks.jsonl
+  indices_dir: data/indices
+  logs_dir: data/logs
+
+llm:
+  provider: anthropic
+  base_url: https://ark.cn-beijing.volces.com/api/coding
+  api_key_env: LLM_API_KEY
+  model: ark-code-latest
+  temperature: 0.1
+  max_tokens: 2048
+
+embeddings:
+  # 本地向量模型（无需 API）。首次会从 hf-mirror.com 下载模型。
+  # bge-small-zh-v1.5 约 100MB，中文教材够用；如需更强可换 BAAI/bge-m3（约 2GB）。
+  provider: local
+  base_url: https://ark.cn-beijing.volces.com/api/v3
+  api_key_env: EMBED_API_KEY
+  model: doubao-embedding-vision
+  local_model: BAAI/bge-small-zh-v1.5
+  hf_endpoint: https://hf-mirror.com
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  top_k: 8
+  fetch_k: 20
+  rrf_k: 60
+  use_pgvector: false
+  collection_name: enterprise_rag
+  pgvector_dsn_env: PGVECTOR_DSN
+
+reranker:
+  enabled: false
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 5
+  score_threshold: 0.0
+
+agent:
+  max_history_turns: 6
+  context_max_chars: 12000
+  hallucination_check: false
