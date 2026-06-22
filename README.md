@@ -1,6 +1,55 @@
 # Enterprise RAG Core Pipeline
 
-一个面向企业 PDF/DOCX 文档的智能问答核心管线，包含文档清洗、切片、OpenAI-compatible embedding、BM25 + FAISS 混合检索、可选 PGVector、rerank 和 LangGraph 多轮问答。
+> 私有化部署的企业知识库智能问答系统 —— 把分散的企业文档变成一个能多轮对话、自动引用来源、并主动拒答的问答 Agent。
+
+基于 **LangChain + LangGraph** 构建，采用 **BM25 + FAISS 混合检索（RRF 融合）**，配合查询改写、任务拆解、工具调用与幻觉校验，把"文档分散、人工答疑低效、模型乱答"这几个企业落地痛点一次性解决。LLM 走 OpenAI 兼容 / Anthropic 兼容协议，可对接火山方舟、DeepSeek、OpenAI、vLLM、Ollama 等；向量模型支持本地化（无需联网调 API），适合内网私有化部署。
+
+## 为什么做这个
+
+企业知识（制度、手册、教材、报告）通常散落在一堆 PDF/DOCX 里，员工找答案靠人工翻、靠同事问，效率低且不一致。直接丢给大模型又会"一本正经地胡说"。本项目用 RAG + 工程化手段解决三件事：
+
+- **找得到**：混合检索（关键词 + 语义）保证相关片段被召回，避免漏检。
+- **答得准**：只基于检索到的上下文作答，每条结论标注来源页码。
+- **不乱说**：上下文不足时主动拒答；可选的幻觉校验进一步过滤无依据的回答。
+
+实测在《操作系统》知识库上，混合检索相比纯关键词基线把**幻觉率从 0.44 降到 0.22（下降约 50%）**。
+
+## 核心特性
+
+| 能力 | 说明 |
+|---|---|
+| 📄 文档处理 | PDF/DOCX 加载、清洗、切片，输出带页码元数据的 JSONL chunk |
+| 🔍 混合检索 | BM25 稀疏 + FAISS 稠密向量，RRF 融合去重；可选 PGVector、可选 cross-encoder 重排 |
+| 🧠 LangGraph Agent | 查询改写（解决多轮断层）→ 任务拆解 → 检索 → 上下文充分性判断 → 生成 → 幻觉校验 |
+| 🛠️ 工具调用 | LLM 自主调用通用工具：知识库检索、安全计算器、文档摘要 |
+| 💬 多轮记忆 | 基于会话 ID 的多轮上下文 |
+| 🔌 多模型支持 | OpenAI 兼容 / Anthropic 兼容；本地向量模型（bge 系列），可纯内网运行 |
+| 🌐 接口 | CLI（ingest/index/ask/chat/serve/evaluate）+ FastAPI（含 API Key 鉴权） |
+| 📊 评估 | Recall@k / MRR / Faithfulness（LLM judge）/ 拒答准确率，支持基线对比量化幻觉下降 |
+| 🔐 安全 | 密钥仅走环境变量，配置文件零明文；`.env` 默认忽略 |
+
+## 架构概览
+
+```text
+文档(PDF/DOCX)
+   │  ingest: 加载 → 清洗 → 切片
+   ▼
+chunks.jsonl ──► 索引: BM25(pickle) + FAISS(local embedding) [+ PGVector]
+                          │
+用户提问 ──► LangGraph Agent
+   rewrite_query   多轮问题改写（解决上下文断层）
+     → decompose   复杂问题拆成 1–4 个子问题
+     → retrieve    各子问题混合检索 + 重排，RRF 融合去重
+     → check_context  上下文不足 → 拒答
+     → generate    基于上下文作答 + 自主调用工具(计算器/摘要)
+     → check_hallucination  可选答案支撑性校验
+   ▼
+带来源引用的答案
+```
+
+## 技术栈
+
+LangChain · LangGraph · FAISS · rank-bm25 · sentence-transformers(本地向量) · langchain-postgres(PGVector) · FastAPI · Typer · loguru · PyMuPDF · python-docx
 
 ## 第一版范围
 
